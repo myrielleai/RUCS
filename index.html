@@ -634,7 +634,7 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
 .pcA .tag2{background:var(--lime);color:var(--deep)}
 .pcA .pc-big p{display:inline-block;align-self:flex-start;background:var(--lime);color:var(--deep);padding:10px 14px}
 /* Nationwide reach: map revealed by scroll */
-.mp{--o:0;--fl:0;--fv:0;--fm:0;height:240svh;position:relative}
+.mp{--o:0;--fl:0;--fv:0;--fm:0;height:150svh;position:relative}
 .mp-pin{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding:72px var(--g) 24px;overflow:hidden}
 .mp-t .lead{margin-top:20px;max-width:22em;font-weight:700;color:#eaffd6}
 .mp .tag2{background:var(--lime);color:var(--deep)}.mp .big{color:#eaffd6}
@@ -675,6 +675,79 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
 
 .fmob{display:none}
 @media (max-width:760px){.fmob{display:block}.fstage{display:none}}
+
+/* Reach out: ask per service, chat row, form extras */
+.rph{position:relative}
+.rask{position:absolute;right:34px;bottom:34px;display:inline-flex;gap:10px;align-items:center;min-height:48px;padding:0 18px;background:var(--lime);color:var(--deep);border:3px solid var(--deep);font:800 16px var(--head);cursor:pointer;box-shadow:5px 5px 0 var(--deep);transition:transform .2s,box-shadow .2s,background .2s}
+.rask:hover,.rask:focus-visible{background:#fff;transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--deep)}
+.rw[style*="--c:#b0e23f"] .rask{background:var(--amber)}
+@media (max-width:760px){.rask{right:30px;bottom:30px;min-height:44px;font-size:14px;padding:0 14px}}
+.fa-chat{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.fa-chat a{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 20px;font:800 17px var(--head);text-decoration:none;border:3px solid #eaffd6;color:#eaffd6;transition:transform .2s,box-shadow .2s,background .2s}
+.fa-chat a::before{content:"";width:12px;height:12px;background:currentColor}
+.fa-chat .ch-call{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.fa-chat .ch-viber::before{background:#a98bff}.fa-chat .ch-msg::before{background:#5aa8ff;border-radius:50%}
+.fa-chat a:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--amber)}
+.fa-f select{border:3px solid var(--deep);background:#fff;color:var(--deep);padding:12px;font:16px var(--body);border-radius:0}
+.fa-f select:focus{outline:none;border-color:var(--pine);box-shadow:0 0 0 3px var(--lime)}
+.fa-send{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:6px}.fa-send .btn{margin-top:0}
+.fa-send span{font:800 14px var(--body);color:var(--deep)}
+
+/* Our Services: one-line title, separate stacking cards */
+.svc{background:var(--mint);padding:clamp(40px,5vw,90px) var(--g) clamp(100px,12vw,180px)}
+.svc-hd{display:flex;justify-content:space-between;align-items:flex-end;gap:32px}
+.svc-t{margin:0;white-space:nowrap;font:800 clamp(44px,9.2vw,150px)/.9 var(--head);letter-spacing:-.06em;text-transform:uppercase;color:var(--deep)}
+.svc-t span{color:var(--lime);-webkit-text-stroke:3px var(--deep);paint-order:stroke fill;text-shadow:6px 6px 0 var(--deep)}
+.svc-hd p{margin:0 0 8px;max-width:20em;text-align:right;font:700 clamp(16px,1.4vw,20px)/1.4 var(--body);color:var(--deep)}
+.svc-list{display:grid;gap:clamp(70px,9vw,140px);max-width:1320px;margin:0 auto}
+.svc{--hh:200px}
+.svc-hd{position:sticky;top:0;z-index:45;margin:0 calc(var(--g) * -1) clamp(28px,3vw,48px);padding:clamp(28px,3vw,48px) var(--g) clamp(20px,2vw,28px);background:var(--mint)}
+body.svc-on .nav{transform:translateY(-100%)}
+.svc-lead{display:none}
+.svc-c{position:sticky;top:calc(var(--hh) + 20px + var(--i) * 22px);--d:0}
+.svc-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);height:min(560px,calc(100svh - var(--hh) - 20px - 5 * 22px - 20px));min-height:360px;background:var(--c);color:var(--f);border:3px solid var(--deep);box-shadow:10px 10px 0 var(--deep);transform-origin:50% 0;transform:scale(calc(1 - min(var(--d),3) * .035));filter:brightness(calc(1 - min(var(--d),3) * .1));will-change:transform}
+.svc-ph{border-right:3px solid var(--deep);overflow:hidden;min-height:0}.svc-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.svc-tx{display:flex;flex-direction:column;padding:clamp(22px,2.4vw,38px);min-height:0;overflow:hidden}
+.svc-tx h3{margin:0 0 12px;font:800 clamp(38px,4.6vw,70px)/.9 var(--head);letter-spacing:-.045em;text-transform:uppercase}
+.svc-tx p{margin:0 0 16px;font:700 clamp(15px,1.2vw,18px)/1.45 var(--body);max-width:28em}
+.svc-tx small{font:800 12px var(--body);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.svc-bf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.svc-bf li{border:2px solid currentColor;padding:5px 10px;font:800 13px var(--body)}
+.svc-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px}
+.svc-cta button,.svc-cta a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;font:800 17px var(--head);border:3px solid currentColor;color:inherit;background:none;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
+.svc-cta button{background:var(--deep);border-color:var(--deep);color:#eaffd6;box-shadow:5px 5px 0 var(--amber)}
+.svc-c[style*="--c:#114945"] .svc-cta button,.svc-c[style*="--c:#02403b"] .svc-cta button{background:var(--lime);border-color:var(--lime);color:var(--deep)}
+.svc-cta button:hover{transform:translate(-2px,-2px)}
+.svc-cta :focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+@media (max-width:760px){
+ .svc-hd p{display:none}.svc-lead{display:block;margin:0 0 24px;font:700 16px/1.4 var(--body);color:var(--deep)}.svc-t{font-size:clamp(36px,11.4vw,72px)}.svc-t span{-webkit-text-stroke:2px var(--deep);text-shadow:4px 4px 0 var(--deep)}
+ .svc-list{gap:48px}.svc-c{top:calc(var(--hh) + 14px + var(--i) * 12px)}.svc-hd{padding-block:18px 14px}
+ .svc-in{grid-template-columns:1fr;grid-template-rows:clamp(110px,22svh,170px) minmax(0,1fr);height:min(560px,calc(100svh - var(--hh) - 14px - 5 * 12px - 16px));min-height:0;box-shadow:6px 6px 0 var(--deep)}
+ .svc-ph{border-right:0;border-bottom:3px solid var(--deep)}.svc-tx h3{font-size:clamp(32px,10vw,44px)}.svc-cta button,.svc-cta a{min-height:46px;font-size:15px;padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){.svc-in{transform:none;filter:none}}
+
+.fa-soc{display:inline-flex;gap:12px 32px;margin-left:auto}
+@media (max-width:560px){.fa-soc{margin-left:0;width:100%}}
+
+/* Statement under the photo wall (replaces the featured campaign) */
+.wall .wbot{display:block;background:var(--amber);color:var(--deep);border-top:3px solid var(--deep)}
+.wall .wbot>.ws{padding:clamp(80px,9vw,140px) var(--g);background:none}
+.ws{max-width:1320px;margin:0 auto;display:flex;flex-direction:column;align-items:flex-start;gap:clamp(28px,3vw,44px)}
+.ws-t{margin:0;font:800 clamp(30px,4.2vw,64px)/1.12 var(--head);letter-spacing:-.04em;max-width:20em;text-wrap:balance}
+.ws .btn{box-shadow:6px 6px 0 var(--lime)}
+
+/* Contact form: compact two-column layout */
+.fa-f{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;padding:clamp(20px,2vw,30px)}
+.fa-f .fw{grid-column:1/-1}
+.fa-f label{gap:5px;font-size:13px}
+.fa-f input,.fa-f select,.fa-f textarea{padding:9px 11px;font-size:16px}
+.fa-f textarea{min-height:68px}
+.fa-f .fstat:empty{display:none}
+@media (max-width:420px){.fa-f{grid-template-columns:1fr}}
+.fa-alt{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;border-top:2px solid rgba(2,64,59,.18);padding-top:14px;margin-top:2px}
+.fa-alt>span{font:800 14px var(--body);color:var(--deep)}
+.fa-chat-in{margin:0;gap:8px}.fa-chat-in a{min-height:42px;padding:0 14px;font-size:15px;border-color:var(--deep);color:var(--deep)}
+.fa-chat-in .ch-call{background:var(--deep);color:#eaffd6;border-color:var(--deep)}
 </style>
 </head>
 <body>
@@ -711,7 +784,7 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
 </section>
 
 <section class="about pc pcA" id="about">
-  <div class="pc-big"><img class="pcph" src="img/bridge.webp" alt="" loading="lazy"><div class="pc-n" aria-hidden="true" data-n="25">25</div><p>years outdoors, since 2003</p></div>
+  <div class="pc-big"><img class="pcph" src="img/bridge.webp" alt="" loading="lazy"><div class="pc-n" aria-hidden="true" data-n="23">23</div><p>years outdoors, since 2003</p></div>
   <div class="pc-r">
     <h2 class="big">More than visibility.</h2>
     <p class="lead">A full-service OOH media company that turns outdoor spaces into brand experiences.</p>
@@ -724,9 +797,9 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
 </section>
 
 
-<section class="rows" id="services">
-  <div class="wrap rhead"><div><h2 class="big">Our Services</h2><p class="lead">Six formats. One team, from plan to upkeep.</p></div></div>
-  <div class="rscroll" id="rscroll"><div class="rpin"><div class="rleft" aria-label="RUCS" role="img"><svg viewBox="6.8 2.3 206.3 206.1"><path d="M28.8 206.2C18.1 206.2 9.2 206.1 9.1 206.0C8.8 205.6 9.0 5.4 9.3 5.1C9.8 4.6 72.7 4.6 73.2 5.1C73.5 5.3 73.5 8.3 73.6 20.3C73.6 32.5 73.7 35.2 74.0 35.6C74.3 35.9 74.8 36.0 77.5 36.0L80.8 36.0L81.0 36.7C81.3 37.5 81.2 48.2 80.8 48.5C80.7 48.7 62.5 48.9 59.5 48.8C58.3 48.7 58.2 48.6 58.3 38.6C58.3 32.9 58.2 29.1 58.0 28.9C57.6 28.5 43.2 28.7 43.0 29.1C42.6 29.6 42.7 114.4 43.0 115.0C43.3 115.5 43.6 115.5 58.3 115.5C80.9 115.5 79.2 115.4 79.6 115.9C80.2 116.5 80.2 205.5 79.6 206.0C79.2 206.3 58.7 206.4 28.8 206.2ZM109.3 205.8C108.9 205.1 109.1 116.1 109.4 115.7C109.6 115.6 112.7 115.5 119.8 115.5C137.4 115.5 144.9 114.5 149.8 111.5C150.0 111.4 150.4 111.1 150.8 111.0C151.1 110.9 151.5 110.6 151.8 110.5C152.0 110.4 152.4 110.1 152.8 110.0C156.5 108.4 157.7 107.5 164.0 101.1C167.0 98.2 167.9 97.0 169.6 93.5C170.0 92.7 170.6 91.6 171.0 90.9C171.4 90.2 171.8 89.5 171.9 89.2C172.0 89.0 172.2 88.5 172.5 88.0C172.8 87.4 173.0 86.8 173.0 86.5C173.0 86.2 173.2 85.5 173.5 84.9C175.1 81.2 176.3 71.7 175.5 68.4C175.4 67.8 175.2 66.3 175.0 65.0C174.9 63.7 174.6 62.3 174.4 61.9C174.2 61.5 174.0 60.8 174.0 60.5C174.0 60.2 173.8 59.4 173.5 58.8C173.2 58.2 173.0 57.5 173.0 57.3C173.0 57.1 172.8 56.6 172.5 56.0C172.3 55.5 171.7 54.5 171.4 53.6C171.0 52.8 170.5 52.0 170.4 51.8C170.2 51.5 169.6 50.4 169.0 49.2C167.0 45.5 166.5 44.9 161.0 39.8C157.2 36.2 152.6 33.0 151.3 33.0C151.1 33.0 150.5 32.7 149.8 32.4C148.1 31.5 145.2 30.6 140.8 29.5C139.1 29.0 137.7 28.9 134.6 28.8C131.3 28.7 130.6 28.6 130.3 28.3C129.9 27.8 129.9 5.7 130.3 5.0C130.6 4.3 146.7 4.6 150.2 5.4C151.1 5.6 153.0 6.0 154.4 6.3C158.8 7.2 166.3 9.9 168.8 11.5C169.4 11.9 171.2 12.8 172.8 13.6C176.3 15.2 176.2 15.2 182.5 20.4C186.5 23.7 187.8 25.0 189.8 27.4C191.1 29.0 192.8 31.1 193.6 32.1C195.4 34.2 197.0 36.4 197.0 36.8C197.0 36.9 197.2 37.4 197.5 37.9C197.8 38.4 198.0 39.0 198.0 39.2C198.0 39.4 198.2 39.8 198.4 40.2C199.6 42.0 200.5 43.7 201.4 45.9C201.8 46.8 202.2 47.8 202.4 48.0C202.6 48.2 202.8 48.6 202.8 48.8C202.8 49.0 203.2 50.4 203.7 52.0C204.8 55.1 204.9 55.6 205.9 60.6C206.5 63.7 206.5 64.3 206.5 71.9L206.5 79.9L205.7 84.2C204.8 88.3 203.5 92.8 202.2 96.2C201.5 97.9 198.6 103.8 198.2 104.1C198.1 104.2 198.0 104.5 198.0 104.7C198.0 106.5 192.5 113.7 187.1 119.1C184.0 122.2 177.2 128.0 176.7 128.0C176.5 128.0 176.2 128.2 176.0 128.4C175.8 128.6 175.5 128.8 175.2 128.9C174.9 129.0 173.1 130.0 171.1 131.1C162.7 135.9 155.9 137.9 145.0 138.8C138.9 139.2 138.9 139.1 143.7 143.6C145.6 145.4 147.8 147.6 148.6 148.4C149.4 149.3 151.5 151.3 153.1 152.9C154.7 154.5 156.8 156.6 157.6 157.4C158.4 158.2 160.1 160.0 161.3 161.3C162.5 162.6 164.5 164.4 165.6 165.4C166.8 166.3 167.8 167.3 167.9 167.5C168.1 168.1 175.9 175.9 176.4 176.1C176.7 176.2 177.4 176.9 178.0 177.7C179.4 179.4 183.9 184.0 185.2 184.9C186.2 185.7 188.0 187.5 188.0 187.8C188.0 188.2 194.5 194.5 195.6 195.2C195.7 195.3 196.8 196.4 198.0 197.7C200.4 200.5 203.2 203.2 204.8 204.6C207.0 206.4 211.1 206.2 157.6 206.2C112.1 206.2 109.5 206.2 109.3 205.8ZM104.0 48.3C103.8 48.0 103.8 44.4 103.8 38.5C103.8 31.1 103.7 29.3 103.4 29.0C103.2 28.8 100.3 28.7 94.0 28.7C85.5 28.7 84.9 28.7 84.5 28.2C84.0 27.7 83.7 5.8 84.2 5.0C84.5 4.6 118.6 4.6 119.2 5.0C119.4 5.2 119.5 8.2 119.5 20.0C119.5 28.1 119.6 34.9 119.7 35.2C119.9 35.9 120.3 36.0 123.2 36.0C125.4 36.0 126.0 36.1 126.4 36.4C126.9 36.9 127.0 47.9 126.4 48.5C125.9 49.0 104.3 48.9 104.0 48.3Z" fill="#b0e23f" stroke="#02403b" stroke-width="3"/></svg><svg viewBox="223.7 2.5 180.7 206.2"><path d="M302.7 206.2C296.6 205.9 284.7 204.1 280.6 203.0C275.6 201.7 272.6 200.7 272.1 200.2C272.0 200.1 271.7 200.0 271.5 200.0C271.3 200.0 270.7 199.8 270.1 199.5C269.6 199.2 269.0 199.0 268.9 199.0C268.7 199.0 266.1 197.7 264.2 196.7C263.4 196.1 262.1 195.5 261.5 195.2C257.7 193.5 256.9 193.0 254.8 191.2C254.2 190.6 253.1 189.7 252.4 189.1C249.6 186.9 246.1 183.7 245.0 182.4C244.4 181.6 243.5 180.5 243.0 179.9C240.5 176.9 237.0 172.1 237.0 171.7C237.0 171.4 236.3 169.8 234.5 166.2C233.7 164.6 233.0 163.1 233.0 163.0C233.0 162.8 232.8 162.3 232.6 161.9C231.6 159.7 229.6 152.7 228.7 148.5C225.8 135.5 225.7 132.2 225.8 61.0C225.8 7.5 225.9 5.4 226.3 5.0C226.7 4.5 227.8 4.5 249.4 4.5L272.0 4.5L272.4 5.1C272.7 5.6 272.8 11.3 272.8 61.6C272.8 117.5 272.9 127.1 273.6 132.0C273.8 133.3 274.1 135.0 274.1 135.8C274.2 136.5 274.4 137.6 274.5 138.3C274.7 138.9 274.9 140.3 275.1 141.5C275.6 144.4 277.3 148.5 279.9 152.9C280.7 154.3 284.9 158.8 286.7 160.3C289.8 162.8 297.1 166.0 299.8 166.0C300.2 166.0 301.6 166.2 302.7 166.5C307.7 167.6 320.3 167.7 324.8 166.6C325.5 166.4 326.9 166.2 327.8 166.1C332.6 165.6 338.7 162.8 342.1 159.6C346.2 155.8 347.5 154.4 347.9 153.7C348.1 153.2 348.4 152.8 348.5 152.8C348.8 152.5 351.8 146.1 352.0 145.1C352.1 144.6 352.5 142.8 352.9 141.2C355.5 129.8 355.5 129.5 355.5 61.2C355.5 8.3 355.5 5.1 355.9 4.8C356.3 4.6 361.1 4.5 378.9 4.5L401.5 4.5L401.9 5.0C402.3 5.7 402.4 115.4 402.0 124.2C401.8 128.6 401.2 136.5 400.9 138.1C400.8 138.5 400.5 140.9 400.2 143.4C399.6 149.4 397.9 156.3 396.4 159.9C396.2 160.3 395.8 161.4 395.5 162.2C395.0 163.6 392.9 168.0 391.3 170.9C391.2 171.2 390.8 172.0 390.5 172.8C390.1 173.5 389.1 175.0 388.2 176.2C387.4 177.3 386.1 178.9 385.4 179.8C381.4 184.9 372.5 192.6 368.5 194.4C366.9 195.2 366.4 195.4 363.0 197.2C361.6 198.0 360.2 198.7 360.0 198.8C359.0 199.3 353.9 201.2 351.4 202.0C347.0 203.4 345.7 203.7 331.1 205.8C326.3 206.5 310.7 206.7 302.7 206.2Z" fill="#114945"/></svg><svg viewBox="418.7 2.2 181.1 206.3"><path d="M503.1 206.2C494.3 205.7 482.5 203.3 477.1 201.0C475.9 200.5 474.1 199.8 473.2 199.4C471.0 198.5 469.7 197.9 467.4 196.5C466.3 195.9 464.6 195.0 463.6 194.5C461.8 193.6 459.3 192.1 458.3 191.1C457.9 190.7 456.7 189.7 455.5 188.8C454.3 187.9 452.8 186.7 452.1 186.1C451.4 185.6 450.4 184.8 449.9 184.5C449.4 184.2 448.5 183.3 447.9 182.5C446.9 181.1 445.0 178.9 442.4 176.0C440.3 173.8 438.8 171.7 438.0 169.9C437.6 169.1 436.5 167.2 435.6 165.9C433.7 163.0 429.4 154.7 428.9 152.7C428.6 152.0 428.3 150.8 428.1 150.0C427.9 149.2 427.5 147.8 427.1 146.9C426.5 145.2 426.3 144.4 425.0 139.5C424.2 136.6 423.5 133.3 423.1 130.8C422.9 129.4 422.7 128.2 422.6 128.0C422.3 126.9 421.5 117.5 421.2 112.2C420.7 99.5 422.1 83.3 424.6 73.8C425.4 70.6 426.5 67.0 426.6 66.8C426.7 66.6 426.9 66.0 427.0 65.5C427.1 64.9 427.6 63.2 428.1 61.9C428.6 60.5 429.0 59.2 429.0 59.0C429.0 58.9 429.2 58.3 429.4 57.9C429.6 57.5 430.1 56.3 430.5 55.3C430.9 54.2 431.6 52.9 432.0 52.2C432.4 51.5 432.9 50.6 433.1 50.2C433.3 49.7 433.6 49.2 433.7 49.0C434.1 48.4 437.5 42.6 438.3 41.4C438.6 40.8 439.1 40.1 439.3 39.8C439.5 39.6 439.7 39.2 439.8 39.0C440.1 38.3 443.1 34.6 445.2 32.6C446.3 31.4 447.5 30.1 447.8 29.6C448.6 28.4 452.9 24.4 454.3 23.5C454.9 23.2 456.5 22.0 457.9 20.9C460.2 19.0 464.3 16.0 464.7 16.0C464.7 16.0 465.4 15.6 466.2 15.1C468.7 13.6 478.4 9.5 482.1 8.4C483.4 8.0 484.9 7.6 485.6 7.4C488.1 6.6 493.2 5.6 497.4 5.0C501.6 4.5 510.6 4.2 517.2 4.5C526.3 4.9 527.4 5.0 536.6 6.8C540.9 7.6 552.0 11.2 553.8 12.4C554.1 12.6 555.1 13.0 556.1 13.4C559.0 14.5 561.4 15.7 563.4 17.2C564.5 18.0 565.9 19.0 566.5 19.4C567.1 19.8 568.1 20.5 568.8 21.0C569.4 21.5 570.7 22.5 571.8 23.2C572.8 23.9 573.7 24.6 573.8 24.7C573.9 25.0 579.1 30.6 581.3 32.7C582.0 33.5 583.0 34.7 583.4 35.4C584.4 37.2 587.2 41.5 588.1 42.6C589.5 44.3 592.8 51.6 594.0 55.2C594.5 57.1 595.3 59.5 595.6 60.5C596.8 64.2 597.8 70.8 597.3 71.7C596.8 72.5 597.0 72.5 576.0 72.4C557.2 72.4 556.0 72.3 555.6 71.9C555.1 71.5 554.6 70.2 553.4 65.8C552.8 63.5 550.0 57.9 548.2 55.4C547.8 54.8 547.3 54.1 547.1 53.8C546.8 53.4 546.2 52.6 545.6 52.0C545.0 51.4 544.0 50.3 543.4 49.6C542.7 48.8 541.6 47.9 540.9 47.4C540.2 46.9 539.1 46.2 538.5 45.7C536.1 44.0 533.6 42.8 531.1 42.1C530.4 41.9 529.4 41.6 528.9 41.4C528.3 41.2 527.6 41.0 527.3 41.0C527.0 41.0 526.4 40.8 526.0 40.6C525.7 40.5 524.5 40.2 523.4 40.0C522.3 39.9 520.9 39.6 520.4 39.5C518.6 39.0 507.2 39.0 505.2 39.6C504.2 39.8 503.2 40.0 502.9 40.0C502.4 40.0 499.8 40.7 498.1 41.3C491.7 43.6 489.0 44.8 487.8 46.2C487.6 46.4 486.7 47.3 485.8 48.0C480.2 52.5 478.2 54.5 477.3 56.6C477.2 56.9 476.2 58.4 475.2 59.9C473.3 62.7 472.5 64.1 471.5 66.4C471.2 67.1 470.8 68.0 470.6 68.4C469.8 70.2 468.4 74.0 468.2 75.2C468.1 76.0 467.7 77.8 467.4 79.1C464.3 92.6 463.5 108.2 465.3 122.1C465.8 126.0 465.9 126.7 466.8 130.8C467.0 132.1 467.5 134.2 467.8 135.6C468.5 139.3 469.9 142.8 472.0 146.5C476.4 154.4 479.1 157.6 485.6 162.9C487.9 164.8 493.8 168.0 494.9 168.0C495.0 168.0 495.5 168.2 495.8 168.5C496.2 168.8 496.7 169.0 496.9 169.0C497.2 169.0 497.6 169.2 497.9 169.4C498.5 169.7 500.7 170.3 503.4 170.8C504.2 170.9 505.9 171.2 507.1 171.4C510.8 172.1 521.0 171.5 524.0 170.4C524.6 170.2 526.0 169.8 527.0 169.5C531.2 168.2 536.9 165.4 539.6 163.3C541.7 161.6 544.0 159.5 544.0 159.2C544.0 158.9 545.1 157.5 546.1 156.4C547.0 155.4 549.8 151.3 549.8 150.9C549.8 150.8 550.4 149.4 551.1 147.9C552.5 145.0 552.7 144.4 554.0 140.0C555.0 136.5 555.1 136.1 555.7 135.9C556.4 135.6 596.3 135.7 596.7 136.0C596.9 136.2 597.0 136.5 597.0 136.7C597.0 137.3 595.0 145.1 594.1 148.1C593.7 149.6 593.1 151.6 592.9 152.5C592.7 153.5 592.0 155.3 591.4 156.5C590.8 157.8 590.2 159.3 590.0 159.8C589.8 160.2 589.4 161.0 589.1 161.5C588.8 162.0 588.4 162.8 588.1 163.3C587.6 164.3 586.9 165.5 584.8 168.8C584.6 169.1 584.0 170.1 583.6 170.9C582.7 172.8 582.2 173.5 580.5 175.3C579.7 176.2 578.7 177.4 578.1 178.1C577.6 178.8 576.7 179.8 576.2 180.4C575.6 180.9 574.7 182.0 574.2 182.7C573.2 184.0 571.4 185.6 566.9 189.2C565.6 190.2 564.4 191.2 564.1 191.5C562.5 192.9 561.1 193.8 559.0 194.8C557.7 195.5 555.8 196.5 554.9 197.1C553.2 198.2 552.4 198.7 549.9 199.7C549.4 200.0 548.5 200.4 548.0 200.6C547.5 200.8 546.9 201.0 546.8 201.0C546.6 201.0 546.1 201.2 545.5 201.5C542.1 203.3 531.0 205.5 522.2 206.2C518.6 206.5 507.7 206.5 503.1 206.2Z" fill="#114945"/></svg><svg viewBox="614.3 2.2 181.8 206.5"><path d="M697.8 206.3C692.8 206.2 687.2 205.6 677.0 204.1C673.1 203.6 671.7 203.2 667.4 202.0C666.4 201.7 664.9 201.3 664.0 201.0C662.2 200.5 661.2 200.1 658.0 198.6C657.2 198.3 656.4 198.0 656.2 198.0C656.1 198.0 654.1 197.1 651.9 196.0C649.7 194.9 647.7 194.0 647.5 193.9C646.7 193.7 642.0 190.7 640.6 189.5C637.7 187.1 635.6 185.4 634.3 184.5C633.6 184.0 632.1 182.4 630.6 180.5C629.2 178.8 627.5 176.7 626.8 175.9C626.1 175.1 625.3 174.0 624.9 173.5C624.6 173.0 623.9 171.7 623.3 170.7C622.7 169.7 622.0 168.4 621.9 167.8C621.7 167.1 621.2 165.8 620.8 164.8C619.5 161.6 618.6 158.5 617.7 154.0C616.8 150.1 616.3 136.4 617.0 136.0C617.2 135.9 626.4 135.8 637.4 135.8C660.2 135.7 658.1 135.5 658.4 138.1C659.4 146.7 661.2 153.4 663.5 156.7C663.7 157.1 664.4 158.2 665.1 159.1C666.8 161.7 669.7 165.0 671.2 166.1C674.8 168.5 682.1 171.5 685.7 172.0C686.6 172.1 688.3 172.4 689.4 172.6C691.8 173.0 694.5 173.4 697.9 173.8C701.5 174.2 715.8 173.9 718.1 173.4C719.1 173.2 720.4 173.0 721.0 173.0C721.6 173.0 722.8 172.8 723.6 172.6C724.5 172.4 725.8 172.1 726.7 172.0C727.5 171.9 728.6 171.6 729.0 171.4C729.5 171.2 730.7 170.8 731.8 170.5C732.8 170.2 733.8 169.8 734.1 169.7C734.3 169.6 734.7 169.4 734.9 169.3C736.5 168.6 738.2 167.6 738.5 167.4C738.7 167.2 739.5 166.7 740.2 166.4C742.1 165.4 743.6 164.3 745.0 162.7C746.0 161.5 746.6 160.4 748.5 156.4C749.8 153.6 750.3 148.6 749.5 145.4C748.4 140.8 746.7 138.1 742.9 135.5C740.6 133.9 732.5 130.0 731.4 130.0C731.1 130.0 730.7 129.8 730.3 129.6C729.5 129.2 727.2 128.7 724.6 128.2C723.8 128.1 722.5 127.7 721.7 127.5C720.9 127.2 720.1 127.0 719.8 127.0C719.6 127.0 718.7 126.8 717.9 126.5C716.2 126.0 714.6 125.6 711.6 125.1C710.4 124.9 709.4 124.7 709.3 124.6C709.0 124.5 705.2 123.7 702.5 123.3C701.8 123.1 700.2 122.8 699.0 122.5C697.8 122.3 695.4 121.7 693.5 121.4C691.6 121.0 688.8 120.4 687.2 120.1C685.6 119.8 682.9 119.3 681.2 119.0C677.4 118.4 674.2 117.7 671.8 117.0C669.3 116.3 667.1 115.7 664.8 115.0C663.7 114.8 662.2 114.3 661.4 114.0C660.5 113.7 658.7 113.1 657.2 112.6C655.8 112.1 654.4 111.6 654.1 111.5C653.9 111.4 653.2 111.1 652.6 110.9C648.0 109.3 645.7 108.2 643.1 106.8C641.6 105.9 640.7 105.3 636.6 102.0C635.3 101.0 633.8 99.8 633.2 99.3C632.3 98.6 631.2 97.2 628.6 93.5C626.6 90.6 625.0 88.2 625.0 88.1C625.0 88.0 624.8 87.5 624.5 86.9C623.3 84.1 623.0 83.5 623.0 83.2C623.0 83.0 622.8 82.5 622.6 82.1C622.1 81.2 621.6 78.5 621.1 74.6C620.9 73.0 620.7 70.8 620.5 69.8C620.0 66.5 620.6 54.3 621.5 51.6C621.6 51.2 621.8 50.2 622.0 49.4C622.3 47.5 623.0 45.5 624.3 42.9C624.8 41.8 625.2 40.7 625.2 40.6C625.2 40.4 625.3 40.3 625.5 40.2C625.6 40.2 626.0 39.5 626.5 38.6C627.7 36.5 628.9 34.6 630.4 32.7C631.2 31.7 631.8 30.8 631.8 30.7C631.8 30.3 637.1 24.7 638.3 23.9C638.8 23.5 640.0 22.5 640.9 21.7C642.2 20.4 648.5 16.0 648.9 16.0C649.0 16.0 649.7 15.6 650.3 15.2C651.0 14.7 652.4 14.0 653.4 13.6C654.5 13.3 655.7 12.8 656.1 12.6C659.5 11.1 663.4 9.6 666.5 8.8C667.5 8.5 669.4 8.0 670.6 7.7C671.9 7.3 673.7 6.9 674.7 6.8C675.7 6.6 677.1 6.3 677.9 6.1C678.7 5.9 679.8 5.7 680.4 5.7C681.0 5.7 682.2 5.6 683.0 5.4C684.4 5.1 687.2 4.9 698.1 4.3C701.3 4.2 716.7 4.9 718.0 5.3C718.5 5.4 719.9 5.6 721.1 5.8C722.4 5.9 724.1 6.2 725.0 6.4C734.0 8.4 735.4 8.8 741.1 11.1C748.0 13.9 749.0 14.4 751.1 15.5C752.2 16.1 753.4 16.9 753.9 17.1C754.4 17.4 755.4 18.1 756.1 18.8C756.8 19.4 757.9 20.4 758.6 20.9C759.3 21.4 760.1 22.0 760.3 22.2C760.5 22.4 761.2 22.9 761.9 23.3C763.8 24.5 764.6 25.4 766.9 28.1C768.0 29.5 769.6 31.3 770.4 32.2C772.7 34.6 773.8 36.3 775.0 38.7C775.6 39.9 776.3 41.4 776.7 42.1C777.8 44.2 778.0 44.6 778.5 45.9C778.8 46.6 779.2 47.5 779.5 48.0C779.7 48.5 780.0 49.2 780.1 49.6C780.2 50.0 780.6 51.1 781.1 52.1C781.5 53.1 782.2 54.7 782.5 55.8C782.8 56.8 783.2 58.0 783.3 58.4C783.4 58.8 783.7 59.8 783.9 60.6C784.1 61.4 784.4 62.3 784.5 62.5C784.6 62.7 784.8 63.8 785.0 65.0C785.1 66.2 785.4 67.6 785.5 68.2C786.5 73.0 788.9 72.5 764.7 72.5C741.2 72.5 743.8 72.9 743.1 69.4C741.7 61.2 738.5 53.8 734.5 49.4C731.0 45.4 726.7 42.0 725.0 42.0C724.8 42.0 724.2 41.8 723.7 41.5C721.2 40.4 716.8 39.0 715.7 39.0C715.3 39.0 714.4 38.8 713.6 38.6C709.0 37.5 691.7 37.5 687.6 38.6C686.9 38.8 685.8 39.0 685.0 39.1C684.3 39.2 683.3 39.5 682.8 39.7C682.4 39.8 681.8 40.0 681.5 40.0C681.2 40.0 680.5 40.2 679.9 40.5C678.4 41.2 675.6 42.2 675.3 42.3C675.0 42.3 672.2 43.4 671.9 43.7C671.8 43.9 671.5 44.0 671.4 44.0C670.7 44.0 666.0 48.6 664.4 51.0C659.9 57.4 660.3 66.8 665.3 71.7C667.1 73.5 669.2 75.1 670.7 76.1C672.0 76.9 679.4 79.7 681.0 80.0C681.6 80.1 682.6 80.3 683.1 80.5C683.7 80.6 685.0 80.9 686.0 81.0C687.0 81.2 688.2 81.5 688.6 81.6C689.1 81.8 689.8 82.0 690.2 82.0C690.6 82.0 691.2 82.2 691.6 82.4C692.0 82.6 693.0 82.9 693.9 83.0C694.8 83.2 695.8 83.4 696.0 83.5C696.2 83.6 697.0 83.8 697.8 83.9C698.5 84.0 699.5 84.2 700.0 84.4C700.5 84.6 701.5 84.9 702.4 85.0C703.2 85.1 704.6 85.4 705.5 85.6C706.4 85.8 707.5 86.1 708.0 86.2C708.5 86.3 709.4 86.6 710.0 86.7C710.6 86.9 712.2 87.2 713.6 87.5C715.0 87.8 716.6 88.1 717.1 88.3C717.7 88.4 719.0 88.7 720.0 88.9C721.0 89.1 722.2 89.4 722.5 89.5C722.8 89.6 724.2 89.8 725.5 90.0C726.8 90.1 728.0 90.4 728.2 90.5C728.4 90.6 729.3 90.8 730.2 90.8C731.1 90.9 732.5 91.2 733.3 91.4C734.2 91.6 736.6 92.1 738.6 92.6C740.7 93.1 743.1 93.7 743.9 93.9C746.8 94.5 754.1 96.9 757.5 98.2C758.5 98.6 760.5 99.3 761.9 99.8C765.3 100.8 773.1 105.3 775.4 107.5C776.1 108.1 777.0 108.9 777.5 109.2C782.3 112.5 786.9 119.1 789.9 126.8C793.0 134.5 794.1 146.4 792.5 154.3C791.1 161.3 790.2 163.8 787.2 169.8C784.8 174.5 784.1 175.7 783.6 176.1C783.4 176.3 783.0 176.8 782.6 177.2C781.3 179.0 780.0 180.4 776.9 183.6C774.0 186.5 772.9 187.4 770.0 189.6C769.7 189.9 768.3 190.9 767.0 191.9C765.7 192.9 764.0 194.0 763.3 194.3C762.5 194.6 760.2 195.8 758.0 196.8C754.4 198.6 751.9 199.7 750.6 200.1C750.4 200.2 749.2 200.6 748.1 201.0C744.6 202.4 739.6 203.6 735.6 204.1C734.0 204.3 731.2 204.7 729.5 205.0C720.9 206.3 710.8 206.7 697.8 206.3Z" fill="#114945"/></svg></div><div class="rl" id="rl"></div></div></div>
+<section class="svc" id="services" aria-labelledby="svcT">
+  <div class="svc-hd" id="svcHd"><h2 class="svc-t" id="svcT"><span>Our</span> services</h2></div>
+  <div class="svc-list" id="svcList"></div>
 </section>
 
 <section class="stmt" aria-label="About our work">
@@ -738,8 +811,7 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
 <section class="wall" id="work">
   <div class="walltop"><div class="wgrid" id="wgrid"></div><div class="pol" id="pol" aria-hidden="true"><img id="polImg" alt=""><span id="polCap"></span></div></div>
   <div class="wbot">
-    <div class="w1"><h2 class="big">We’re RUCS</h2></div>
-    <div class="w2"><p>From the busy highways to moving ad spaces, RUCS strategic sites promise more than visibility for your brand. They promise a total experience.</p><div><a class="btn lm" href="#konsult">Start a campaign</a></div></div>
+    <div class="ws"><p class="ws-t">We go beyond visibility, blending expert execution with storytelling and creativity.</p><a class="btn" href="#konsult">Start a campaign</a></div>
   </div>
 </section>
 
@@ -773,13 +845,17 @@ footer.fb{background:var(--lime);color:var(--deep);padding:0}
     </div>
     <form class="fa-f" id="cform" novalidate>
       <label for="cName">Name<input id="cName" type="text" autocomplete="name" required></label>
+      <label for="cCo">Company<input id="cCo" type="text" autocomplete="organization"></label>
       <label for="cEmail">Email<input id="cEmail" type="email" autocomplete="email" required></label>
-      <label for="cMsg">Message<textarea id="cMsg" rows="3" placeholder="Where, when and who you want to reach"></textarea></label>
-      <button class="btn" type="submit">Send inquiry</button>
-      <p class="fstat" id="fstat" role="status"></p>
+      <label for="cPhone">Phone<input id="cPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="09XX XXX XXXX"></label>
+      <label class="fw" for="cSvc">Service<select id="cSvc"><option value="">Not sure yet</option></select></label>
+      <label class="fw" for="cMsg">Message<textarea id="cMsg" rows="2" placeholder="Where, when and who you want to reach"></textarea></label>
+      <div class="fa-send fw"><button class="btn" type="submit">Send inquiry</button><span>We reply within 1 business day.</span></div>
+      <p class="fstat fw" id="fstat" role="status"></p>
+      <div class="fa-alt fw"><span>Prefer to chat?</span><div class="fa-chat fa-chat-in" aria-label="Chat or call us"><a class="ch-call" href="tel:+639279024606">Call us</a><a class="ch-viber" href="viber://chat?number=%2B639279024606">Viber</a><a class="ch-msg" href="https://m.me/rucskonsultcorporation" target="_blank" rel="noopener">Messenger</a></div></div>
     </form>
   </section>
-  <nav class="fa-links" aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a></nav>
+  <nav class="fa-links" aria-label="Footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#about">About</a><span class="fa-soc"><a href="https://www.facebook.com/rucskonsultcorporation/" target="_blank" rel="noopener">Facebook ↗</a><a href="https://www.linkedin.com/company/rucs/" target="_blank" rel="noopener">LinkedIn ↗</a></span></nav>
   <div class="fb-word" aria-hidden="true"><svg viewBox="0 0 800 212"><use href="#logoMark"/></svg></div>
   <div class="fb-bar"><span>© 2026 RUCS Konsult. Design concept, not the official site.</span><a href="#top">Back to top ↑</a></div>
 </footer>
@@ -836,15 +912,20 @@ $('#mtr').innerHTML=mb+mb;
  if('IntersectionObserver' in window&&!reduce){nums.forEach(b=>fmt(b,0,false));const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){io.unobserve(en.target);run(en.target)}}),{threshold:.9});nums.forEach(b=>io.observe(b))}
  else{$('#about').classList.add('in');$$('.pc-s>div,.pc-big').forEach(x=>x.classList.add('in'))}}
 
-/* Formats: expanding colour rows, one open at a time */
-const SHORT=['Big boards on the busiest roads.','Moving content, scheduled your way.','Builds that turn sites into landmarks.','Along the rail lines, every commute.','Your brand, along for the ride.','Eye level, street corner to shore.'];
-$('#rl').innerHTML=FMT.map((f,i)=>`<div class="rw" style="--c:${f[5]};--f:${f[6]};--sh:${f[7]}"><button class="rb" type="button" id="rb${i}" aria-expanded="false" aria-controls="rc${i}"><span class="rn">${i+1}</span><span class="rt">${esc(f[0])}</span><span class="ra" aria-hidden="true"></span></button><div class="rc" id="rc${i}" role="region" aria-labelledby="rb${i}"><div class="ri"><div class="rph"><img src="img/${f[1]}.webp" alt="RUCS ${esc(f[0].toLowerCase())}" loading="lazy"></div></div></div></div>`).join('');
-const rws=$$('.rw'),rbs=$$('.rb'),rsc=$('#rscroll'),small=matchMedia('(max-width:760px)');let ri=-1;
-function setR(i){ri=i;rws.forEach((r,k)=>{const on=k===i;r.classList.toggle('on',on);rbs[k].setAttribute('aria-expanded',on);$('.ri',r).inert=!on})}
-function rowScroll(){if(small.matches)return;const run=rsc.offsetHeight-innerHeight,i=Math.floor(clamp(-rsc.getBoundingClientRect().top/run,0,.9999)*FMT.length);if(i!==ri)setR(i)}
-rbs.forEach((b,i)=>{b.addEventListener('click',()=>{if(small.matches){setR(ri===i?-1:i);return}const run=rsc.offsetHeight-innerHeight;scrollTo({top:rsc.getBoundingClientRect().top+scrollY+run*(i+.5)/FMT.length,behavior:reduce?'auto':'smooth'})});b.addEventListener('keydown',e=>{const d=e.key==='ArrowDown'?1:e.key==='ArrowUp'?-1:0;if(d){e.preventDefault();rbs[(i+d+rbs.length)%rbs.length].focus()}})});
-setR(0);
-function fxScroll(){rowScroll()}
+/* Our Services: separate cards that stack as you scroll */
+const lbl=n=>n.replace(/^(?!LED)./,c=>c.toLowerCase());
+$('#svcList').innerHTML=FMT.map((f,i)=>`<article class="svc-c" style="--i:${i};--c:${f[5]};--f:${f[6]};--sh:${f[7]}" aria-labelledby="svc${i}">
+ <div class="svc-in"><div class="svc-ph"><img src="img/${f[1]}.webp" alt="RUCS ${esc(f[0].toLowerCase())}" loading="lazy"></div>
+ <div class="svc-tx"><h3 id="svc${i}">${esc(f[0])}</h3><p>${esc(f[2])}</p>
+ <small>Best for</small><ul class="svc-bf">${f[3].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+ <div class="svc-cta"><button class="svc-ask" type="button" data-ask="${i}">Ask about ${esc(lbl(f[0]))} <span aria-hidden="true">→</span></button></div></div></div></article>`).join('');
+const svcs=$$('.svc-c');
+const svSec=$('#services'),svHd=$('#svcHd');
+const svSize=()=>svSec.style.setProperty('--hh',svHd.offsetHeight+'px');const svRo=new ResizeObserver(svSize);svRo.observe(svHd);svSize();
+function svcScroll(){const r=svSec.getBoundingClientRect(),hr=svHd.getBoundingClientRect();const on=hr.top<=1&&r.bottom>hr.bottom+40;document.body.classList.toggle('svc-on',on);svHd.classList.toggle('stuck',on);if(reduce)return;const H=innerHeight;svcs.forEach((c,k)=>{const nx=svcs[k+1];let d=0;if(nx){const ct=c.getBoundingClientRect().top,nt=nx.getBoundingClientRect().top;d=clamp(1-(nt-ct)/H,0,1)}
+ const later=svcs.slice(k+1).filter(n=>n.getBoundingClientRect().top<=parseFloat(getComputedStyle(n).top)+1).length;
+ c.style.setProperty('--d',(d+Math.max(0,later-1)).toFixed(3))})}
+function fxScroll(){svcScroll()}
 
 /* Wall */
 $('#wgrid').innerHTML=WALL.map((w,i)=>`<a href="#konsult" style="--c:${WC[i%3]}" data-k="${w[0]}" data-t="${esc(w[1])}"><img src="img/${w[0]}.webp" alt="${esc(w[1])}" loading="lazy"></a>`).join('');
@@ -856,17 +937,19 @@ pick($('#wgrid a'));
 function place(){}
 
 /* Footer form: opens the visitor's email app with the inquiry written */
-const cf=$('#cform');
+const cf=$('#cform'),svc=$('#cSvc');
+FMT.forEach(f=>svc.insertAdjacentHTML('beforeend',`<option>${esc(f[0])}</option>`));
+$$('[data-ask]').forEach(b=>b.addEventListener('click',()=>{svc.value=FMT[+b.dataset.ask][0];const k=$('#konsult');scrollTo({top:k.getBoundingClientRect().top+scrollY,behavior:reduce?'auto':'smooth'});setTimeout(()=>$('#cName').focus({preventScroll:true}),reduce?0:700)}));
 cf.addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value.trim(),st=$('#fstat');
   if(!v('cName')){st.textContent='Please add your name.';$('#cName').focus();return}
   if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('cEmail'))){st.textContent='Please add a valid email, like name@company.com.';$('#cEmail').focus();return}
-  const body=`Name: ${v('cName')}\nEmail: ${v('cEmail')}\n\n${v('cMsg')}`;
-  location.href='mailto:discover@rucs.ph?subject='+encodeURIComponent('Campaign inquiry from '+v('cName'))+'&body='+encodeURIComponent(body);
+  const body=`Name: ${v('cName')}\nCompany: ${v('cCo')||'-'}\nEmail: ${v('cEmail')}\nPhone: ${v('cPhone')||'-'}\nService: ${svc.value||'Not sure yet'}\n\n${v('cMsg')}`;
+  location.href='mailto:discover@rucs.ph?subject='+encodeURIComponent('Campaign inquiry from '+v('cName')+(v('cCo')?' ('+v('cCo')+')':''))+'&body='+encodeURIComponent(body);
   st.textContent='Your email app should open with the inquiry written. If not, send it to discover@rucs.ph.'});
 
 /* Map: reveal tied to scroll */
 {const mp=$('#reach'),cl=x=>Math.max(0,Math.min(1,x));
- const set=p=>{const st=mp.style;st.setProperty('--o',cl(p/.34));st.setProperty('--fl',cl((p-.3)/.16));st.setProperty('--fv',cl((p-.5)/.16));st.setProperty('--fm',cl((p-.7)/.16))};
+ const set=p=>{const st=mp.style;st.setProperty('--o',cl(p/.3));st.setProperty('--fl',cl((p-.25)/.18));st.setProperty('--fv',cl((p-.45)/.18));st.setProperty('--fm',cl((p-.65)/.18))};
  if(reduce){set(1)}else{const up=()=>{const r=mp.getBoundingClientRect(),run=r.height-innerHeight;set(run>0?-r.top/run:1)};addEventListener('scroll',up,{passive:true});addEventListener('resize',up);up()}}
 
 /* Nav */
