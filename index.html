@@ -710,8 +710,7 @@ body.svc-on .nav{transform:translateY(-100%)}
 .svc-tx{display:flex;flex-direction:column;padding:clamp(22px,2.4vw,38px);min-height:0;overflow:hidden}
 .svc-tx h3{margin:0 0 12px;font:800 clamp(38px,4.6vw,70px)/.9 var(--head);letter-spacing:-.045em;text-transform:uppercase}
 .svc-tx p{margin:0 0 16px;font:700 clamp(15px,1.2vw,18px)/1.45 var(--body);max-width:28em}
-.svc-tx small{font:800 12px var(--body);letter-spacing:.05em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
-.svc-bf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.svc-bf li{border:2px solid currentColor;padding:5px 10px;font:800 13px var(--body)}
+
 .svc-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:20px}
 .svc-cta button,.svc-cta a{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:0 20px;font:800 17px var(--head);border:3px solid currentColor;color:inherit;background:none;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s}
 .svc-cta button{background:var(--deep);border-color:var(--deep);color:#eaffd6;box-shadow:5px 5px 0 var(--amber)}
@@ -917,7 +916,6 @@ const lbl=n=>n.replace(/^(?!LED)./,c=>c.toLowerCase());
 $('#svcList').innerHTML=FMT.map((f,i)=>`<article class="svc-c" style="--i:${i};--c:${f[5]};--f:${f[6]};--sh:${f[7]}" aria-labelledby="svc${i}">
  <div class="svc-in"><div class="svc-ph"><img src="img/${f[1]}.webp" alt="RUCS ${esc(f[0].toLowerCase())}" loading="lazy"></div>
  <div class="svc-tx"><h3 id="svc${i}">${esc(f[0])}</h3><p>${esc(f[2])}</p>
- <small>Best for</small><ul class="svc-bf">${f[3].map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
  <div class="svc-cta"><button class="svc-ask" type="button" data-ask="${i}">Ask about ${esc(lbl(f[0]))} <span aria-hidden="true">→</span></button></div></div></div></article>`).join('');
 const svcs=$$('.svc-c');
 const svSec=$('#services'),svHd=$('#svcHd');
